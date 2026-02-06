@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXA - Luxury Jewelry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">LUX<span>A</span></a>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="collections.html" class="nav-link">Collections</a>
+                    <a href="products.html" class="nav-link">Products</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <a href="#" class="header-icon">🔍</a>
+                    <a href="cart.html" class="header-icon">
+                        🛒
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                    <button class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Timeless Elegance</p>
+            <h1 class="hero-title">Discover Your <span>Perfect</span> Piece</h1>
+            <p class="hero-description">Handcrafted jewelry that tells your unique story. Each piece is a masterpiece designed to be cherished for generations.</p>
+            <a href="products.html" class="hero-btn">Explore Collection</a>
+        </div>
+        <div class="hero-scroll">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="section categories">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Browse By</p>
+                <h2 class="section-title">Featured Categories</h2>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="products.html?category=rings" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=700&fit=crop" alt="Diamond Rings">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Diamond Rings</h3>
+                        <span class="category-link">Shop Now</span>
+                    </div>
+                </a>
+                
+                <a href="products.html?category=necklaces" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=700&fit=crop" alt="Necklaces">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Necklaces</h3>
+                        <span class="category-link">Shop Now</span>
+                    </div>
+                </a>
+                
+                <a href="products.html?category=earrings" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=700&fit=crop" alt="Earrings">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Earrings</h3>
+                        <span class="category-link">Shop Now</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Fresh From Studio</p>
+                <h2 class="section-title">New Arrivals</h2>
+            </div>
+            
+            <div class="products-grid" id="new-arrivals">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="products.html" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="section featured-collection">
+        <div class="container">
+            <div class="featured-wrapper">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&h=600&fit=crop" alt="Royal Collection">
+                </div>
+                <div class="featured-content">
+                    <p class="section-subtitle">Exclusive Collection</p>
+                    <h2 class="section-title">The Royal Collection</h2>
+                    <p class="section-description">Inspired by royal elegance, this collection features breathtaking pieces crafted with the finest diamonds and precious metals. Each piece is a testament to timeless luxury.</p>
+                    <a href="products.html?collection=royal" class="featured-btn">Discover More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">What Our Clients Say</p>
+                <h2 class="section-title">Testimonials</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"The craftsmanship is absolutely stunning. My engagement ring from LUXA is the most beautiful piece of jewelry I've ever owned. Everyone asks where I got it!"</p>
+                    <p class="testimonial-author">Sarah Mitchell<span>New York, USA</span></p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"LUXA exceeded all my expectations. The attention to detail and quality is unparalleled. I've been a loyal customer for 5 years and counting."</p>
+                    <p class="testimonial-author">Emma Thompson<span>London, UK</span></p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"The personalized service made my experience truly special. They helped me find the perfect anniversary gift. Highly recommend!"</p>
+                    <p class="testimonial-author">Michael Chen<span>Singapore</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Stay Connected</p>
+                <h2 class="section-title">Join Our Newsletter</h2>
+                <p class="section-description">Subscribe to receive exclusive offers, new arrivals, and luxury jewelry inspiration.</p>
+            </div>
+            
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">LUX<span>A</span></a>
+                    <p>Creating timeless pieces of luxury jewelry since 1985. Every piece tells a story of elegance, craftsmanship, and enduring beauty.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">pt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html?collection=royal">Royal Collection</a></li>
+                        <li><a href="products.html?collection=eternal">Eternal Love</a></li>
+                        <li><a href="products.html?collection=nature">Nature's Grace</a></li>
+                        <li><a href="products.html?collection=modern">Modern Elegance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Care Guide</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 LUXA Jewelry. All rights reserved.</p>
+                <div class="footer-payments">
+                    <span class="payment-icon">VISA</span>
+                    <span class="payment-icon">MC</span>
+                    <span class="payment-icon">AMEX</span>
+                    <span class="payment-icon">PP</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

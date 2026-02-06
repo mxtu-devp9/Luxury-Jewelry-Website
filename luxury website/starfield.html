@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calming Starfield</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a1a3a 50%, #0d0d2a 100%);
+            min-height: 100vh;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .instructions {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        .instructions.hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    <div class="instructions">Move your mouse to guide the stars</div>
+
+    <script>
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        const instructions = document.querySelector('.instructions');
+
+        let width, height;
+        let stars = [];
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let isMouseMoving = false;
+        let mouseTimeout;
+
+        const STAR_COUNT = 200;
+        const MOUSE_INFLUENCE_RADIUS = 300;
+        const MOUSE_INFLUENCE_STRENGTH = 0.03;
+        const RETURN_SPEED = 0.02;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < STAR_COUNT; i++) {
+                stars.push(createStar());
+            }
+        }
+
+        function createStar() {
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                originalX: 0,
+                originalY: 0,
+                size: Math.random() * 2 + 0.5,
+                brightness: Math.random() * 0.5 + 0.5,
+                twinkleSpeed: Math.random() * 0.02 + 0.01,
+                twinkleOffset: Math.random() * Math.PI * 2,
+                vx: 0,
+                vy: 0
+            };
+        }
+
+        function updateStar(star) {
+            // Store original position if not set
+            if (star.originalX === 0 && star.originalY === 0) {
+                star.originalX = star.x;
+                star.originalY = star.y;
+            }
+
+            // Calculate distance to mouse
+            const dx = star.x - mouseX;
+            const dy = star.y - mouseY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            // Mouse influence - push stars away gently
+            if (distance < MOUSE_INFLUENCE_RADIUS && distance > 0) {
+                const force = (MOUSE_INFLUENCE_RADIUS - distance) / MOUSE_INFLUENCE_RADIUS;
+                const angle = Math.atan2(dy, dx);
+                star.vx += Math.cos(angle) * force * MOUSE_INFLUENCE_STRENGTH * 10;
+                star.vy += Math.sin(angle) * force * MOUSE_INFLUENCE_STRENGTH * 10;
+            }
+
+            // Return to original position
+            const returnDx = star.originalX - star.x;
+            const returnDy = star.originalY - star.y;
+            star.vx += returnDx * RETURN_SPEED;
+            star.vy += returnDy * RETURN_SPEED;
+
+            // Apply velocity with damping
+            star.vx *= 0.95;
+            star.vy *= 0.95;
+
+            star.x += star.vx;
+            star.y += star.vy;
+
+            // Keep stars on screen (wrap around)
+            if (star.x < 0) star.x = width;
+            if (star.x > width) star.x = 0;
+            if (star.y < 0) star.y = height;
+            if (star.y > height) star.y = 0;
+
+            // Update original position for wrapping
+            if (star.originalX < 0) star.originalX = width;
+            if (star.originalX > width) star.originalX = 0;
+            if (star.originalY < 0) star.originalY = height;
+            if (star.originalY > height) star.originalY = 0;
+        }
+
+        function drawStar(star, time) {
+            // Twinkle effect
+            const twinkle = Math.sin(time * star.twinkleSpeed + star.twinkleOffset) * 0.3 + 0.7;
+            const alpha = star.brightness * twinkle;
+
+            // Create glow effect
+            const gradient = ctx.createRadialGradient(
+                star.x, star.y, 0,
+                star.x, star.y, star.size * 3
+            );
+
+            gradient.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+            gradient.addColorStop(0.3, `rgba(200, 220, 255, ${alpha * 0.6})`);
+            gradient.addColorStop(1, 'rgba(200, 220, 255, 0)');
+
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size * 3, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Core of the star
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+            ctx.fill();
+        }
+
+        function animate(time) {
+            // Smooth mouse following
+            mouseX += (targetX - mouseX) * 0.05;
+            mouseY += (targetY - mouseY) * 0.05;
+
+            // Clear canvas
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            // Update and draw stars
+            stars.forEach(star => {
+                updateStar(star);
+                drawStar(star, time);
+            });
+
+            // Draw subtle connection lines between nearby stars
+            drawConnections();
+
+            requestAnimationFrame(animate);
+        }
+
+        function drawConnections() {
+            ctx.strokeStyle = 'rgba(100, 150, 255, 0.05)';
+            ctx.lineWidth = 0.5;
+
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].x - stars[j].x;
+                    const dy = stars[i].y - stars[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 100) {
+                        const alpha = (1 - distance / 100) * 0.1;
+                        ctx.strokeStyle = `rgba(150, 180, 255, ${alpha})`;
+                        ctx.beginPath();
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(stars[j].x, stars[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Event listeners
+        window.addEventListener('resize', resize);
+
+        document.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            isMouseMoving = true;
+
+            // Hide instructions after first mouse movement
+            instructions.classList.add('hidden');
+
+            // Reset mouse timeout
+            clearTimeout(mouseTimeout);
+            mouseTimeout = setTimeout(() => {
+                isMouseMoving = false;
+            }, 1000);
+        });
+
+        // Touch support
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            targetX = touch.clientX;
+            targetY = touch.clientY;
+            instructions.classList.add('hidden');
+        }, { passive: false });
+
+        // Initialize
+        resize();
+        animate(0);
+
+        // Set initial mouse position to center
+        mouseX = width / 2;
+        mouseY = height / 2;
+        targetX = width / 2;
+        targetY = height / 2;
+    </script>
+</body>
+</html>
